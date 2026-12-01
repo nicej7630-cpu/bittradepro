@@ -332,7 +332,7 @@ export default function Home() {
                     <li>Passport with at least six months’ validity and a passport photograph.</li>
                     <li>Return-ticket evidence, plus a hotel booking or host address.</li>
                     <li>Proof of funds; the F5A page specifies a 180-day bank statement.</li>
-                    <li>For minors, the page lists a birth certificate and parental consent documents.</li>
+                    <li>For applicants under 18 travelling with an adult, the page lists a birth certificate and parental consent documents.</li>
                   </ul>
                   <p className="visa-route-warning">
                     <strong>F5A is tourism-only.</strong> The NIS page describes single entry, a 30-day stay, 90-day validity from issue and no extension. It does not permit employment. These terms are for F5A; other visa classes can differ.
