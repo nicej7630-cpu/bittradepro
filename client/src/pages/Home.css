@@ -128,6 +128,36 @@
 .guide-card-link { display: inline-flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 23px; color: var(--card-accent); font-size: 10px; font-weight: 700; }
 .guide-footnote { margin: 16px 0 0; color: #7f8a81; font-size: 10px; }
 
+.visa-section { background: linear-gradient(180deg, rgba(16,22,18,.76), rgba(10,14,12,.9)); border-block: 1px solid rgba(255,255,255,.05); }
+.visa-route-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.visa-route { min-width: 0; display: flex; flex-direction: column; padding: 24px 22px 21px; border: 1px solid var(--it-line); border-radius: 17px; background: linear-gradient(150deg, rgba(23,31,26,.91), rgba(13,18,15,.96)); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+.visa-route-visitor { --route-accent: var(--it-green); }
+.visa-route-temporary { --route-accent: var(--it-gold); }
+.visa-route-permanent { --route-accent: var(--it-blue); }
+.visa-route-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.visa-route-icon { width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 auto; color: var(--route-accent); border: 1px solid color-mix(in srgb, var(--route-accent) 32%, transparent); border-radius: 13px; background: color-mix(in srgb, var(--route-accent) 8%, transparent); }
+.visa-route-index { color: #89958c; font-size: 8px; font-weight: 700; letter-spacing: .13em; text-align: right; }
+.visa-route h3 { margin: 20px 0 0; font-family: 'Manrope', sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -.045em; line-height: 1.2; }
+.visa-route > p { margin: 12px 0 0; color: #a9b4ab; font-size: 11px; line-height: 1.72; }
+.visa-route-detail { margin-top: 19px; padding-top: 16px; border-top: 1px solid var(--it-line); }
+.visa-detail-label { display: block; color: var(--route-accent, var(--it-green)); font-size: 8px; font-weight: 700; letter-spacing: .12em; line-height: 1.5; text-transform: uppercase; }
+.visa-document-list { display: grid; gap: 8px; margin: 11px 0 0; padding: 0; list-style: none; }
+.visa-document-list li { position: relative; padding-left: 14px; color: #b0bbb1; font-size: 10px; line-height: 1.6; }
+.visa-document-list li::before { content: ''; position: absolute; left: 1px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--route-accent); }
+.visa-route-detail > p { margin: 11px 0 0; color: #abb5ac; font-size: 10px; line-height: 1.68; }
+.visa-route-warning { padding: 11px 12px; border-left: 2px solid color-mix(in srgb, var(--route-accent) 70%, transparent); border-radius: 0 8px 8px 0; background: rgba(255,255,255,.035); }
+.visa-route-warning strong { color: var(--route-accent); }
+.visa-route-links { display: grid; gap: 8px; margin-top: auto; padding-top: 20px; }
+.visa-source-link { display: inline-flex; align-items: center; gap: 7px; width: fit-content; color: #d1dbd2 !important; font-size: 9px; font-weight: 600; line-height: 1.5; text-decoration: underline !important; text-decoration-color: rgba(181,232,137,.35) !important; text-underline-offset: 3px; }
+.visa-source-link svg { flex: 0 0 auto; color: var(--it-green); }
+.visa-source-link:hover { color: var(--it-green) !important; text-decoration-color: var(--it-green) !important; }
+.visa-residence-note { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(190px, .55fr); align-items: start; gap: 18px; margin-top: 15px; padding: 19px 21px; border: 1px solid rgba(181,232,137,.19); border-radius: 14px; background: linear-gradient(110deg, rgba(181,232,137,.055), rgba(18,25,20,.76)); }
+.visa-residence-icon { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(181,232,137,.23); border-radius: 12px; color: var(--it-green); background: rgba(181,232,137,.07); }
+.visa-residence-note .visa-detail-label { --route-accent: var(--it-green); }
+.visa-residence-note p { margin: 7px 0 0; color: #aab5ac; font-size: 10px; line-height: 1.7; }
+.visa-note-links { display: grid; gap: 7px; }
+.visa-disclaimer { max-width: 980px; margin: 17px 0 0; color: #7f8a81; font-size: 9px; line-height: 1.7; }
+
 .planning-section { background: linear-gradient(180deg, #0b100d, #0d1310 50%, #0b100d); border-block: 1px solid rgba(255,255,255,.045); }
 .planning-layout { display: grid; grid-template-columns: minmax(0, .86fr) minmax(430px, 1fr); align-items: center; gap: clamp(50px, 9vw, 128px); }
 .planning-intro h2 { font-size: clamp(44px, 5.5vw, 67px); margin-top: 20px; }
@@ -222,6 +252,7 @@
 
 @media (max-width: 1000px) {
   .guide-grid, .official-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visa-route-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guide-card { min-height: 270px; }
   .official-card { min-height: 220px; }
   .planning-layout { gap: 54px; grid-template-columns: minmax(0, .8fr) minmax(390px, 1fr); }
@@ -256,6 +287,10 @@
   .section-heading { display: block; margin-bottom: 30px; }
   .section-heading > p { margin-top: 18px; max-width: 480px; }
   .desktop-break { display: none; }
+  .visa-route-grid { grid-template-columns: 1fr; }
+  .visa-route { padding: 22px 20px; }
+  .visa-residence-note { grid-template-columns: auto minmax(0, 1fr); gap: 13px; padding: 17px; }
+  .visa-note-links { grid-column: 2; }
   .guide-grid { gap: 10px; }
   .guide-card { min-height: 266px; padding: 19px 16px 17px; }
   .guide-card-top { margin-bottom: 27px; }

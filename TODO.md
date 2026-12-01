@@ -21,6 +21,12 @@
 - [x] Prominently link to the Nigeria Immigration Service and relevant official resources for current requirements and applications.
 - [x] Make it clear that requirements can change and visitors should verify details with official authorities.
 
+## Nigeria visa and residence guidance — complete
+- [x] Add clear visitor-visa guidance, including a Nigeria Immigration Service-listed Tourism Visa F5A planning checklist, its stated stay/entry conditions, and an explicit warning that tourism status does not authorize employment.
+- [x] Add temporary-residence guidance with conditional employment and study document examples, explain that residence-permit steps vary by class, and distinguish standard post-entry CERPAC regularization guidance from e-CERPAC instructions that apply to certain classes.
+- [x] Summarize the broad permanent-residence visa category families named by NIS without implying that the list establishes an individual's eligibility.
+- [x] Link the relevant statements to NIS class-specific guidance and official application portals; state that nationality, purpose, duration and individual circumstances affect requirements and that users must verify current instructions with NIS.
+
 ## Independence and advice disclosures — complete
 - [x] Clearly state that Immigration Traveler is independent and is not a government service or legal adviser.
 - [x] Describe any AI or informational guidance as general information, not legal advice or an official decision.

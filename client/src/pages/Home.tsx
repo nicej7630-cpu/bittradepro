@@ -191,6 +191,7 @@ export default function Home() {
             aria-label="Main navigation"
           >
             <a href="#guides" onClick={closeMenu}>Nigeria guides</a>
+            <a href="#visa-residency" onClick={closeMenu}>Visa &amp; residency</a>
             <a href="#plan" onClick={closeMenu}>Plan your trip</a>
             <a href="#official-sources" onClick={closeMenu}>Official sources</a>
             <a href="#about" onClick={closeMenu}>About</a>
@@ -299,6 +300,123 @@ export default function Home() {
             </div>
             <p className="guide-footnote">
               These are planning topics, not a complete or official list of Nigerian visa categories.
+            </p>
+          </div>
+        </section>
+
+        <section className="section visa-section" id="visa-residency" aria-labelledby="visa-residency-title">
+          <div className="site-container">
+            <div className="section-heading visa-section-heading">
+              <div>
+                <div className="eyebrow"><span className="eyebrow-line" /> NIGERIA VISA &amp; RESIDENCE PLANNING</div>
+                <h2 id="visa-residency-title">The right route starts<br className="desktop-break" /> with your purpose.</h2>
+              </div>
+              <p>
+                Nationality, travel purpose, planned stay and your personal circumstances can change the route and evidence required. Use these NIS-linked examples to prepare questions—not to decide eligibility.
+              </p>
+            </div>
+
+            <div className="visa-route-grid">
+              <article className="visa-route visa-route-visitor">
+                <div className="visa-route-head">
+                  <span className="visa-route-icon"><Globe2 size={20} aria-hidden="true" /></span>
+                  <span className="visa-route-index">01 · SHORT VISITS</span>
+                </div>
+                <h3>Tourism, visiting &amp; business</h3>
+                <p>
+                  NIS lists separate short-visit classes for activities such as tourism, visiting family and business. Check the class that matches your actual purpose, passport and intended stay; application channels and evidence can differ.
+                </p>
+                <div className="visa-route-detail">
+                  <span className="visa-detail-label">NIS-listed planning documents for Tourism Visa F5A</span>
+                  <ul className="visa-document-list">
+                    <li>Passport with at least six months’ validity and a passport photograph.</li>
+                    <li>Return-ticket evidence, plus a hotel booking or host address.</li>
+                    <li>Proof of funds; the F5A page specifies a 180-day bank statement.</li>
+                    <li>For minors, the page lists a birth certificate and parental consent documents.</li>
+                  </ul>
+                  <p className="visa-route-warning">
+                    <strong>F5A is tourism-only.</strong> The NIS page describes single entry, a 30-day stay, 90-day validity from issue and no extension. It does not permit employment. These terms are for F5A; other visa classes can differ.
+                  </p>
+                </div>
+                <div className="visa-route-links">
+                  <a className="visa-source-link" href="https://immigration.gov.ng/info-center/tourism-visa-f5a/" target="_blank" rel="noreferrer">NIS Tourism Visa F5A <ExternalArrow /></a>
+                  <a className="visa-source-link" href="https://immigration.gov.ng/nigerian-visa/" target="_blank" rel="noreferrer">NIS visa classes <ExternalArrow /></a>
+                  <a className="visa-source-link" href="https://visa.immigration.gov.ng/" target="_blank" rel="noreferrer">Other official visa portal <ExternalArrow /></a>
+                  <a className="visa-source-link" href={officialEvisa} target="_blank" rel="noreferrer">Official e-Visa portal <ExternalArrow /></a>
+                </div>
+              </article>
+
+              <article className="visa-route visa-route-temporary">
+                <div className="visa-route-head">
+                  <span className="visa-route-icon"><BriefcaseBusiness size={20} aria-hidden="true" /></span>
+                  <span className="visa-route-index">02 · TEMPORARY RESIDENCE</span>
+                </div>
+                <h3>Work or study</h3>
+                <p>
+                  A longer stay for employment or education follows a class-specific route. Employers and schools may need to provide sponsorship, institutional or immigration-responsibility documents.
+                </p>
+                <div className="visa-route-detail">
+                  <span className="visa-detail-label">Examples from NIS class pages</span>
+                  <p>
+                    <strong>Employment (R2A):</strong> NIS lists a confirmed contract with an employer holding approved expatriate quota. Its document list includes a passport valid for at least six months, contract, employee acceptance letter, employer application accepting Immigration Responsibility, quota approval, qualifications or skills evidence and CV; senior managers may also need a board resolution.
+                  </p>
+                  <p>
+                    <strong>Student (R7A):</strong> NIS lists a passport valid for at least six months and photo, admission from an accredited Nigerian institution, proof of required minimum tuition payment, the institution’s acceptance of Immigration Responsibility, and evidence of funds or sponsorship (the page refers to a six-month statement). The page says employment requires approval; do not assume study permission includes work permission.
+                  </p>
+                  <p className="visa-route-warning">
+                    These are examples for R2A and R7A, not universal lists. Ask the sponsoring employer or school and confirm the exact class instructions with NIS.
+                  </p>
+                </div>
+                <div className="visa-route-links">
+                  <a className="visa-source-link" href="https://immigration.gov.ng/info-center/employment-visa-expatriate-r2a/" target="_blank" rel="noreferrer">NIS employment visa R2A <ExternalArrow /></a>
+                  <a className="visa-source-link" href="https://immigration.gov.ng/info-center/student-visa-r7a/" target="_blank" rel="noreferrer">NIS student visa R7A <ExternalArrow /></a>
+                  <a className="visa-source-link" href="https://visa.immigration.gov.ng/" target="_blank" rel="noreferrer">Official visa application portal <ExternalArrow /></a>
+                </div>
+              </article>
+
+              <article className="visa-route visa-route-permanent">
+                <div className="visa-route-head">
+                  <span className="visa-route-icon"><HeartHandshake size={20} aria-hidden="true" /></span>
+                  <span className="visa-route-index">03 · PERMANENT RESIDENCE</span>
+                </div>
+                <h3>Family, investment &amp; other categories</h3>
+                <p>
+                  NIS names specific permanent-residence visa families. Examples include spouses of Nigerian citizens; certain Nigerians by birth who renounced citizenship and their spouses; investor categories; highly skilled applicants; retirees; and eligible spouses or dependants of permanent-residence holders.
+                </p>
+                <div className="visa-route-detail">
+                  <span className="visa-detail-label">Plan around the exact category</span>
+                  <p>
+                    Each category has its own eligibility conditions and supporting evidence. A relationship, investment, skill or retirement plan by itself does not establish eligibility. Start with the exact NIS class page and ask the relevant Nigerian authority what evidence and application channel apply to your circumstances.
+                  </p>
+                  <p className="visa-route-warning">
+                    The NIS category list is a starting point, not an approval or a general settlement entitlement. Requirements and application instructions can change.
+                  </p>
+                </div>
+                <div className="visa-route-links">
+                  <a className="visa-source-link" href="https://immigration.gov.ng/?echo_kb_faq=which-visa-categories-fall-under-permanent-visas" target="_blank" rel="noreferrer">NIS permanent visa categories <ExternalArrow /></a>
+                  <a className="visa-source-link" href="https://immigration.gov.ng/nigerian-visa/" target="_blank" rel="noreferrer">NIS visa classes <ExternalArrow /></a>
+                  <a className="visa-source-link" href="https://visa.immigration.gov.ng/" target="_blank" rel="noreferrer">Official visa application portal <ExternalArrow /></a>
+                </div>
+              </article>
+            </div>
+
+            <aside className="visa-residence-note" aria-label="CERPAC and e-CERPAC guidance">
+              <span className="visa-residence-icon"><ShieldCheck size={21} aria-hidden="true" /></span>
+              <div>
+                <span className="visa-detail-label">Residence permits: check your class-specific sequence</span>
+                <p>
+                  NIS describes CERPAC as a residence permit and identity document for eligible foreign nationals, including categories such as employees, business owners, students, dependants and retirees. Its guidance lists status evidence such as a valid passport and immigration documents, plus employment, business-registration or student evidence where relevant; it describes online application, payment and biometrics for the applicable process. Standard class guidance describes post-entry regularization for many employment routes, while the e-CERPAC page describes pre-entry processing for certain employment classes. These are not one sequence for everyone, so confirm the current process and exact evidence for your visa class before travel.
+                </p>
+              </div>
+              <div className="visa-note-links">
+                <a className="visa-source-link" href="https://immigration.gov.ng/combined-expatriate-residence-permit-and-aliens-card-cerpac/" target="_blank" rel="noreferrer">NIS CERPAC guidance <ExternalArrow /></a>
+                <a className="visa-source-link" href="https://immigration.gov.ng/e-cerpac-combined-expatriate-residence-permit-and-aliens-card/" target="_blank" rel="noreferrer">NIS e-CERPAC guidance <ExternalArrow /></a>
+                <a className="visa-source-link" href="https://cerpac.immigration.gov.ng/" target="_blank" rel="noreferrer">Official e-CERPAC portal <ExternalArrow /></a>
+              </div>
+            </aside>
+
+            <p className="visa-disclaimer">
+              This is independent planning information, not legal advice or a government decision. Requirements may change and can depend on nationality, purpose, duration and individual circumstances. Confirm current documents, fees and steps directly with the Nigeria Immigration Service or the relevant Nigerian embassy/consulate before applying. This website does not submit applications or collect immigration documents.
             </p>
           </div>
         </section>
