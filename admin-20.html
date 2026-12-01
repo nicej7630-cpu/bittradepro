@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — BitTradePro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4A9FD8;
+      --primary-dark: #2E7AB8;
+      --primary-light: #EAF5FC;
+      --bg: #F0F4F8;
+      --surface: #FFFFFF;
+      --text: #1A202C;
+      --text-secondary: #4A5568;
+      --text-muted: #718096;
+      --border: #E2E8F0;
+      --success: #38A169;
+      --danger: #E53E3E;
+      --shadow: 0 4px 20px rgba(0,0,0,0.06);
+      --radius: 12px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    a { text-decoration: none; color: inherit; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Login gate */
+    #loginGate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .login-card h1 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+    .login-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #F7FAFC;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      width: 100%;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+    }
+    .btn-danger {
+      background: #FED7D7;
+      color: #C53030;
+    }
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 12px;
+      display: none;
+    }
+
+    /* Admin shell */
+    #adminApp { display: none; min-height: 100vh; }
+    .admin-nav {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .admin-brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .admin-brand span { color: var(--primary); }
+    .admin-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .admin-nav-right a {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .admin-nav-right a:hover { color: var(--primary); }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: calc(100vh - 60px);
+    }
+    .sidebar {
+      background: white;
+      border-right: 1px solid var(--border);
+      padding: 20px 12px;
+    }
+    .side-link {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+    .side-link:hover, .side-link.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .main {
+      padding: 28px;
+      max-width: 1100px;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    h2.page-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .page-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .stat-card .label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .stat-card .value {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    .stat-card .sub {
+      font-size: 0.8rem;
+      color: var(--success);
+      margin-top: 4px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-body { padding: 20px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-green { background: #C6F6D5; color: #276749; }
+    .badge-blue { background: #BEE3F8; color: #2B6CB0; }
+    .badge-gray { background: #E2E8F0; color: #4A5568; }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-row h4 { font-size: 0.95rem; margin-bottom: 2px; }
+    .setting-row p { font-size: 0.8rem; color: var(--text-muted); }
+
+    .toggle {
+      width: 44px;
+      height: 24px;
+      background: #CBD5E0;
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .toggle.on { background: var(--primary); }
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: white;
+      border-radius: 50%;
+      top: 3px;
+      left: 3px;
+      transition: 0.2s;
+    }
+    .toggle.on::after { left: 23px; }
+
+    .alert {
+      background: var(--primary-light);
+      border: 1px solid #B8D4EA;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      color: #2C5282;
+    }
+    .alert strong { display: block; margin-bottom: 4px; }
+
+    @media (max-width: 900px) {
+      .admin-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN GATE -->
+  <div id="loginGate">
+    <div class="login-card">
+      <h1>BitTradePro Admin</h1>
+      <p>Enter the admin password to manage the website.</p>
+      <form onsubmit="tryLogin(event)">
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" class="form-input" id="adminPass" placeholder="Admin password" required autofocus />
+        </div>
+        <button type="submit" class="btn btn-primary">Log In</button>
+        <p class="error-msg" id="loginError">Wrong password. Try again.</p>
+      </form>
+      <p style="margin-top:20px;font-size:0.8rem;color:var(--text-muted);text-align:center;">
+        Default password: <strong>admin123</strong><br>
+        Change it after first login in Settings.
+      </p>
+    </div>
+  </div>
+
+  <!-- ADMIN APP -->
+  <div id="adminApp">
+    <nav class="admin-nav">
+      <div class="admin-brand">
+        BitTrade<span>Pro</span> · Admin
+      </div>
+      <div class="admin-nav-right">
+        <a href="index.html" target="_blank">View Website →</a>
+        <button class="btn btn-ghost" onclick="logout()">Log out</button>
+      </div>
+    </nav>
+
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <div class="side-link active" data-page="dashboard" onclick="showPage('dashboard')">Dashboard</div>
+        <div class="side-link" data-page="leads" onclick="showPage('leads')">Customers / Leads</div>
+        <div class="side-link" data-page="messages" onclick="showPage('messages')">Contact Messages</div>
+        <div class="side-link" data-page="settings" onclick="showPage('settings')">Site Settings</div>
+        <div class="side-link" data-page="security" onclick="showPage('security')">Security</div>
+      </aside>
+
+      <main class="main">
+        <!-- DASHBOARD -->
+        <div class="page active" id="page-dashboard">
+          <h2 class="page-title">Dashboard</h2>
+          <p class="page-desc">Overview of your BitTradePro website</p>
+
+          <div class="stats">
+            <div class="stat-card">
+              <div class="label">Total Leads</div>
+              <div class="value" id="statLeads">0</div>
+              <div class="sub">From sign-up forms</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Messages</div>
+              <div class="value" id="statMessages">0</div>
+              <div class="sub">Contact form</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Site Status</div>
+              <div class="value" style="font-size:1.2rem;color:var(--success);">Live</div>
+              <div class="sub">bittradepru.com</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Support Email</div>
+              <div class="value" style="font-size:0.95rem;">supportjp@…</div>
+              <div class="sub">Receives form alerts</div>
+            </div>
+          </div>
+
+          <div class="alert">
+            <strong>How customers reach you</strong>
+            Sign-up and contact forms on the public site send emails directly to
+            <strong>supportjp@bittradepru.com</strong>. Check that inbox regularly.
+            Leads listed below are also saved in this browser for your review.
+          </div>
+
+          <div class="card">
+            <div class="card-header">Recent activity</div>
+            <div class="card-body" id="recentActivity">
+              <p style="color:var(--text-muted);font-size:0.9rem;">No activity yet. New sign-ups and messages will appear here.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEADS -->
+        <div class="page" id="page-leads">
+          <h2 class="page-title">Customers / Leads</h2>
+          <p class="page-desc">People who registered or requested an account</p>
+
+          <div class="card">
+            <div class="card-header">
+              <span>All leads</span>
+              <button class="btn btn-ghost" style="padding:6px 12px;font-size:0.8rem;" onclick="exportLeads()">Export CSV</button>
+            </div>
+            <div class="card-body" style="padding:0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Email</th>
+                    <th>Name</th>
+                    <th>Source</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="leadsTable">
+                  <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:24px;">No leads yet</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- MESSAGES -->
+        <div class="page" id="page-messages">
+          <h2 class="page-title">Contact Messages</h2>
+          <p class="page-desc">Messages from the contact form (also sent to your email)</p>
+
+          <div class="card">
+            <div class="card-header">Inbox</div>
+            <div class="card-body" style="padding:0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>From</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="messagesTable">
+                  <tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:24px;">No messages yet</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="page" id="page-settings">
+          <h2 class="page-title">Site Settings</h2>
+          <p class="page-desc">Control what appears on the public website</p>
+
+          <div class="card">
+            <div class="card-header">Public website controls</div>
+            <div class="card-body">
+              <div class="setting-row">
+                <div>
+                  <h4>Maintenance mode</h4>
+                  <p>Show “We’ll be back soon” instead of the full site</p>
+                </div>
+                <div class="toggle" id="togMaintenance" onclick="toggleSetting('maintenance', this)"></div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <h4>Registration open</h4>
+                  <p>Allow new users to sign up from the website</p>
+                </div>
+                <div class="toggle on" id="togRegister" onclick="toggleSetting('register', this)"></div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <h4>Show live ticker</h4>
+                  <p>Price ticker bar at the top of the site</p>
+                </div>
+                <div class="toggle on" id="togTicker" onclick="toggleSetting('ticker', this)"></div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <h4>Trading demo mode</h4>
+                  <p>Keep trading simulated (recommended until licensed)</p>
+                </div>
+                <div class="toggle on" id="togDemo" onclick="toggleSetting('demo', this)"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">Support contact</div>
+            <div class="card-body">
+              <div class="form-group">
+                <label>Support email (receives all forms)</label>
+                <input type="email" class="form-input" id="supportEmail" value="supportjp@bittradepru.com" />
+              </div>
+              <button class="btn btn-primary" style="width:auto;margin-top:8px;" onclick="saveSupportEmail()">Save email</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECURITY -->
+        <div class="page" id="page-security">
+          <h2 class="page-title">Security</h2>
+          <p class="page-desc">Admin access</p>
+
+          <div class="card">
+            <div class="card-header">Change admin password</div>
+            <div class="card-body">
+              <div class="form-group">
+                <label>Current password</label>
+                <input type="password" class="form-input" id="currPass" />
+              </div>
+              <div class="form-group">
+                <label>New password</label>
+                <input type="password" class="form-input" id="newPass" />
+              </div>
+              <div class="form-group">
+                <label>Confirm new password</label>
+                <input type="password" class="form-input" id="newPass2" />
+              </div>
+              <button class="btn btn-primary" style="width:auto;" onclick="changePassword()">Update password</button>
+              <p id="passMsg" style="margin-top:12px;font-size:0.85rem;display:none;"></p>
+            </div>
+          </div>
+
+          <div class="alert" style="margin-top:20px;">
+            <strong>Important</strong>
+            This admin password is stored only in this browser. For stronger security later, move admin to a server-side login (PHP / Node).
+            Never share the admin URL publicly.
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_PASS = 'admin123';
+    const STORAGE_KEY = 'btp_admin';
+
+    function getStore() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch { return {}; }
+    }
+    function setStore(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function getPassword() {
+      return getStore().password || DEFAULT_PASS;
+    }
+
+    function tryLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('adminPass').value;
+      if (pass === getPassword()) {
+        sessionStorage.setItem('btp_admin_ok', '1');
+        openAdmin();
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+      }
+    }
+
+    function openAdmin() {
+      document.getElementById('loginGate').style.display = 'none';
+      document.getElementById('adminApp').style.display = 'block';
+      loadSettingsUI();
+      renderLeads();
+      renderMessages();
+      updateStats();
+    }
+
+    function logout() {
+      sessionStorage.removeItem('btp_admin_ok');
+      location.reload();
+    }
+
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.side-link').forEach(l => l.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      document.querySelector(`.side-link[data-page="${id}"]`)?.classList.add('active');
+    }
+
+    // Leads (shared with main site via localStorage)
+    function getLeads() {
+      try { return JSON.parse(localStorage.getItem('btp_leads') || '[]'); }
+      catch { return []; }
+    }
+    function getMessages() {
+      try { return JSON.parse(localStorage.getItem('btp_messages') || '[]'); }
+      catch { return []; }
+    }
+
+    function renderLeads() {
+      const leads = getLeads();
+      const tbody = document.getElementById('leadsTable');
+      if (!leads.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:24px;">No leads yet</td></tr>';
+        return;
+      }
+      tbody.innerHTML = leads.slice().reverse().map(l => `
+        <tr>
+          <td>${escapeHtml(l.email || '—')}</td>
+          <td>${escapeHtml(l.name || '—')}</td>
+          <td>${escapeHtml(l.source || 'Sign up')}</td>
+          <td>${l.date ? new Date(l.date).toLocaleString() : '—'}</td>
+          <td><span class="badge badge-blue">New</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderMessages() {
+      const msgs = getMessages();
+      const tbody = document.getElementById('messagesTable');
+      if (!msgs.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:24px;">No messages yet</td></tr>';
+        return;
+      }
+      tbody.innerHTML = msgs.slice().reverse().map((m, i) => `
+        <tr>
+          <td>${escapeHtml(m.email || m.name || '—')}</td>
+          <td>${escapeHtml(m.subject || m.message?.slice(0, 40) || '—')}</td>
+          <td>${m.date ? new Date(m.date).toLocaleString() : '—'}</td>
+          <td><button class="btn btn-ghost" style="padding:4px 8px;font-size:0.8rem;" onclick="alert(${JSON.stringify(m.message || '')})">View</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function updateStats() {
+      document.getElementById('statLeads').textContent = getLeads().length;
+      document.getElementById('statMessages').textContent = getMessages().length;
+      const activity = document.getElementById('recentActivity');
+      const leads = getLeads().slice(-3).reverse();
+      const msgs = getMessages().slice(-3).reverse();
+      if (!leads.length && !msgs.length) return;
+      let html = '';
+      leads.forEach(l => {
+        html += `<p style="margin-bottom:8px;font-size:0.9rem;">🟢 New lead: <strong>${escapeHtml(l.email)}</strong> — ${l.date ? new Date(l.date).toLocaleString() : ''}</p>`;
+      });
+      msgs.forEach(m => {
+        html += `<p style="margin-bottom:8px;font-size:0.9rem;">✉️ Message from <strong>${escapeHtml(m.email || m.name)}</strong></p>`;
+      });
+      activity.innerHTML = html || activity.innerHTML;
+    }
+
+    function exportLeads() {
+      const leads = getLeads();
+      if (!leads.length) { alert('No leads to export'); return; }
+      const csv = 'Email,Name,Source,Date\n' + leads.map(l =>
+        `"${l.email || ''}","${l.name || ''}","${l.source || ''}","${l.date || ''}"`
+      ).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'bittradepro-leads.csv';
+      a.click();
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // Settings
+    function loadSettingsUI() {
+      const s = getStore().settings || {};
+      document.getElementById('togMaintenance').classList.toggle('on', !!s.maintenance);
+      document.getElementById('togRegister').classList.toggle('on', s.register !== false);
+      document.getElementById('togTicker').classList.toggle('on', s.ticker !== false);
+      document.getElementById('togDemo').classList.toggle('on', s.demo !== false);
+      if (getStore().supportEmail) {
+        document.getElementById('supportEmail').value = getStore().supportEmail;
+      }
+    }
+
+    function toggleSetting(key, el) {
+      el.classList.toggle('on');
+      const store = getStore();
+      store.settings = store.settings || {};
+      store.settings[key] = el.classList.contains('on');
+      setStore(store);
+      // Sync to public site
+      localStorage.setItem('btp_settings', JSON.stringify(store.settings));
+    }
+
+    function saveSupportEmail() {
+      const email = document.getElementById('supportEmail').value.trim();
+      const store = getStore();
+      store.supportEmail = email;
+      setStore(store);
+      alert('Support email saved: ' + email + '\n\nNote: Update the form action on the public site if you change this permanently.');
+    }
+
+    function changePassword() {
+      const curr = document.getElementById('currPass').value;
+      const n1 = document.getElementById('newPass').value;
+      const n2 = document.getElementById('newPass2').value;
+      const msg = document.getElementById('passMsg');
+      if (curr !== getPassword()) {
+        msg.style.display = 'block';
+        msg.style.color = 'var(--danger)';
+        msg.textContent = 'Current password is wrong.';
+        return;
+      }
+      if (n1.length < 6) {
+        msg.style.display = 'block';
+        msg.style.color = 'var(--danger)';
+        msg.textContent = 'New password must be at least 6 characters.';
+        return;
+      }
+      if (n1 !== n2) {
+        msg.style.display = 'block';
+        msg.style.color = 'var(--danger)';
+        msg.textContent = 'New passwords do not match.';
+        return;
+      }
+      const store = getStore();
+      store.password = n1;
+      setStore(store);
+      msg.style.display = 'block';
+      msg.style.color = 'var(--success)';
+      msg.textContent = 'Password updated successfully.';
+      document.getElementById('currPass').value = '';
+      document.getElementById('newPass').value = '';
+      document.getElementById('newPass2').value = '';
+    }
+
+    // Auto-login if session active
+    if (sessionStorage.getItem('btp_admin_ok') === '1') {
+      openAdmin();
+    }
+  </script>
+</body>
+</html>
