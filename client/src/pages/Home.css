@@ -138,11 +138,11 @@
 .visa-route-icon { width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 auto; color: var(--route-accent); border: 1px solid color-mix(in srgb, var(--route-accent) 32%, transparent); border-radius: 13px; background: color-mix(in srgb, var(--route-accent) 8%, transparent); }
 .visa-route-index { color: #89958c; font-size: 8px; font-weight: 700; letter-spacing: .13em; text-align: right; }
 .visa-route h3 { margin: 20px 0 0; font-family: 'Manrope', sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -.045em; line-height: 1.2; }
-.visa-route > p { margin: 12px 0 0; color: #a9b4ab; font-size: 11px; line-height: 1.72; }
+.visa-route > p { margin: 12px 0 0; color: #a9b4ab; font-size: 12px; line-height: 1.75; }
 .visa-route-detail { margin-top: 19px; padding-top: 16px; border-top: 1px solid var(--it-line); }
 .visa-detail-label { display: block; color: var(--route-accent, var(--it-green)); font-size: 8px; font-weight: 700; letter-spacing: .12em; line-height: 1.5; text-transform: uppercase; }
 .visa-document-list { display: grid; gap: 8px; margin: 11px 0 0; padding: 0; list-style: none; }
-.visa-document-list li { position: relative; padding-left: 14px; color: #b0bbb1; font-size: 10px; line-height: 1.6; }
+.visa-document-list li { position: relative; padding-left: 14px; color: #b0bbb1; font-size: 12px; line-height: 1.7; }
 .visa-document-list li::before { content: ''; position: absolute; left: 1px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--route-accent); }
 .visa-route-detail > p { margin: 11px 0 0; color: #abb5ac; font-size: 10px; line-height: 1.68; }
 .visa-route-warning { padding: 11px 12px; border-left: 2px solid color-mix(in srgb, var(--route-accent) 70%, transparent); border-radius: 0 8px 8px 0; background: rgba(255,255,255,.035); }
@@ -176,7 +176,7 @@
 .progress-track { height: 4px; margin-top: 9px; overflow: hidden; border-radius: 999px; background: rgba(235,243,232,.1); }
 .progress-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #74c191, #c5eb94); transition: width .25s ease; }
 .checklist-items { display: grid; gap: 3px; margin-top: 15px; }
-.checklist-item { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 12px 8px; border: 0; border-radius: 9px; text-align: left; background: transparent; color: #c5cec6; font-size: 11px; line-height: 1.55; cursor: pointer; transition: background .18s ease, color .18s ease; }
+.checklist-item { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 12px 8px; border: 0; border-radius: 9px; text-align: left; background: transparent; color: #c5cec6; font-size: 12px; line-height: 1.65; cursor: pointer; transition: background .18s ease, color .18s ease; }
 .checklist-item:hover { background: rgba(255,255,255,.035); color: #f4f5ee; }
 .checkbox-mark { display: grid; place-items: center; width: 19px; height: 19px; flex: 0 0 auto; margin-top: -1px; color: #10200e; border: 1px solid rgba(217,231,214,.3); border-radius: 6px; background: rgba(255,255,255,.025); transition: background .18s ease, border-color .18s ease; }
 .checklist-item.is-checked .checkbox-mark { border-color: var(--it-green); background: var(--it-green); }
@@ -344,7 +344,7 @@
   .guide-card-link { padding-top: 15px; }
   .planning-intro h2 { font-size: 49px; }
   .checklist-panel { padding-inline: 15px; }
-  .checklist-item { font-size: 10px; }
+  .checklist-item { font-size: 12px; }
   .checklist-footer { font-size: 8px; }
   .official-grid { grid-template-columns: 1fr; }
   .official-card { min-height: 188px; padding: 18px; }

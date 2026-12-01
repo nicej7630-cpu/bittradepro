@@ -33,3 +33,15 @@
 
 ## Milestone boundaries — complete
 - [x] Deliver the homepage as a polished public-facing prototype; do not imply that customer accounts, application tracking, document vaults, or secure storage are operational in this milestone.
+
+## Separate NIS directory — selected topics
+- [x] Add a separate `/nis` directory experience and a clear link from Immigration Traveler; preserve the existing homepage and provide a return path.
+- [x] Include only five topics selected from the supplied list: Passport and Other Travel Documents; Visa and Residency; Border Management; Migration; Investigation and Compliance. Do not add all 25 listed areas.
+- [x] Give every selected topic a header and sections for newsletter/updates and documents/resources. Use official sources; if a department-specific newsletter or document cannot be verified, state that clearly and link to the official central resource instead of inventing one.
+- [x] Ground organizational facts in publicly verifiable NIS or Nigerian government sources. Distinguish confirmed departments/directorates/units from user-supplied or illustrative topic names.
+- [x] Distinguish verified officer ranks and job titles from illustrative titles. Do not invent officers, ID numbers, appointments, operational records, confidential data, or unsupported reporting relationships.
+- [x] Include only publicly supported hierarchy, command/location, and service information; link to official channels when detailed office lists or unit material are unavailable.
+- [x] Make the directory responsive, searchable/filterable, accessible, and clearly independent from NIS.
+- [x] Keep `client/public/manus-routes.json` synchronized with implemented pages.
+- [x] Validate changed code with TypeScript, static build, automated tests, and HTTP/route checks.
+- [ ] Save the finished source to the requested GitHub repository and publish the website publicly. The project is still bound to a Manus-managed Git repository, and the supported workflow cannot attach it to the existing GitHub repository; resolve the destination without overwriting or creating an unapproved duplicate.

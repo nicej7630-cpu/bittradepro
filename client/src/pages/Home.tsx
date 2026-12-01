@@ -191,6 +191,7 @@ export default function Home() {
             aria-label="Main navigation"
           >
             <a href="#guides" onClick={closeMenu}>Nigeria guides</a>
+            <a href="/nis" onClick={closeMenu}>NIS directory</a>
             <a href="#visa-residency" onClick={closeMenu}>Visa &amp; residency</a>
             <a href="#plan" onClick={closeMenu}>Plan your trip</a>
             <a href="#official-sources" onClick={closeMenu}>Official sources</a>
@@ -577,6 +578,7 @@ export default function Home() {
           <p>Thoughtful planning for the road to Nigeria.</p>
           <div className="footer-links">
             <a href="#guides">Guides</a>
+            <a href="/nis">NIS directory</a>
             <a href="#plan">Checklist</a>
             <a href="#official-sources">Official sources</a>
             <a href={officialImmigration} target="_blank" rel="noreferrer">Nigeria Immigration Service <ExternalArrow /></a>
